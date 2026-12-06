@@ -18,4 +18,4 @@ if [[ "${EUID:-${UID}}" != "0" ]]; then
 fi
 
 # install homebrew
-NONINTERACTIVE=1 "${HOME}/.local/lib/homebrew-install/install.sh"
+NONINTERACTIVE=1 bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh || true)"

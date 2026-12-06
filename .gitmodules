@@ -25,8 +25,3 @@
 	ignore = dirty
 	shallow = true
 	update = none
-[submodule ".local/lib/homebrew-install"]
-	path = .local/lib/homebrew-install
-	url = https://github.com/Homebrew/install
-	ignore = dirty
-	shallow = true
