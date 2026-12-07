@@ -13,9 +13,7 @@ if test -n "${DOTFILES_MINIMAL:-}"; then
 fi
 
 # invoke sudo command before run non-interactive installation
-if [[ "${EUID:-${UID}}" != "0" ]]; then
-  sudo echo "hello"
-fi
+sudo_if_nonroot echo "hello"
 
 # install homebrew
 NONINTERACTIVE=1 bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh || true)"

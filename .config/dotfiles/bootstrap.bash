@@ -7,15 +7,22 @@
 # shellcheck disable=SC1091
 source "${HOME}/.config/shell/env.bash"
 
-readonly BOOTSTRAP_D="${HOME}/.config/dotfiles/bootstrap.d"
+# helper
 
-if ! test -d "${BOOTSTRAP_D}"; then
-  echo "Error: bootstrap directory '${BOOTSTRAP_D}' not found" >&2
-  exit 1
-fi
+function sudo_if_nonroot() {
+  if [[ "${EUID:-${UID}}" != "0" ]]; then
+    sudo "${@}"
+  else
+    "${@}"
+  fi
+}
+
+export -f sudo_if_nonroot
+
+# run bootstrap
 
 # shellcheck disable=SC2312
-find -L "${BOOTSTRAP_D}" -type f | sort | while IFS= read -r bootstrap; do
+find -L "${HOME}/.config/dotfiles/bootstrap.d" -type f | sort | while IFS= read -r bootstrap; do
   if test -x "${bootstrap}" && [[ ! "${bootstrap}" =~ "##" && ! "${bootstrap}" =~ "~$" ]]; then
     echo -e "\033[1;96m$(basename "${bootstrap}")\033[0m: execute" >&2
 
