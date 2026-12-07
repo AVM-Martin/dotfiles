@@ -7,7 +7,7 @@ if type -p "brew" > "/dev/null" 2>&1; then
   exit 0
 fi
 
-if [[ -n "${DOTFILES_MINIMAL:-}" ]]; then
+if test -n "${DOTFILES_MINIMAL:-}"; then
   echo -e "minimal bootstrap, skipped"
   exit 0
 fi

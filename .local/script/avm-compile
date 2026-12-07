@@ -50,7 +50,7 @@ readonly compile
 readonly execute
 
 # compile if needed
-if [[ -n "${compile}" ]]; then
+if test -n "${compile}"; then
   echo -e "${PREFIX}: Compiling '${filename}'"
   ${compile}
   echo -e "${PREFIX}: '${fileobj}' successfully compiled"

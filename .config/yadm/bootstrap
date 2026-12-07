@@ -4,7 +4,7 @@
 
 YADM_BIN_PATH="${HOME}/.local/lib/yadm/yadm"
 
-if [[ ! -x "${YADM_BIN_PATH}" ]]; then
+if ! test -x "${YADM_BIN_PATH}"; then
   echo -e "not managed by yadm, skipped"
   exit 0
 fi

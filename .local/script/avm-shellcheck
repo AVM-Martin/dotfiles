@@ -14,7 +14,7 @@ if ! type -p "shellcheck" > "/dev/null" 2>&1; then
 fi
 
 function shellcheck_from_file() {
-  if [[ ! -f "${1}" ]]; then
+  if ! test -f "${1}"; then
     echo -e "${PREFIX}: file '${1}' not found"
     return 1
   fi
