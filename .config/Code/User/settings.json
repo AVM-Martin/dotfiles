@@ -8,6 +8,9 @@
   "editor.fontSize": 10,
   "editor.formatOnPaste": true,
   "editor.formatOnSave": true,
+  "editor.formatOnType": false,
+  "editor.lineNumbers": "relative",
+  "editor.matchBrackets": "always",
   "editor.multiCursorModifier": "ctrlCmd",
   "editor.renderWhitespace": "all",
   "editor.rulers": [
@@ -15,12 +18,15 @@
     100,
     120,
   ],
+  "editor.scrollBeyondLastLine": true,
   "editor.showDeprecated": true,
+  "editor.showFoldingControls": "mouseover",
   "editor.showUnused": true,
   "editor.snippetSuggestions": "top",
   "editor.tabSize": 4,
   "editor.trimAutoWhitespace": false,
   "editor.unicodeHighlight.ambiguousCharacters": false,
+  "editor.wordWrap": "off",
   "explorer.excludeGitIgnore": false,
   "files.associations": {
     "*.env": "ini",
@@ -29,7 +35,14 @@
     "gitignore": "ignore",
   },
   "files.autoSave": "onFocusChange",
+  "files.encoding": "utf8",
   "files.exclude": {
+    "**/.git": true,
+    "**/.svn": true,
+    "**/.hg": true,
+    "**/.DS_Store": true,
+    "**/Thumbs.db": true,
+    // additional
     "**/.classpath": true,
     "**/.factorypath": true,
     "**/.project": true,
@@ -39,17 +52,27 @@
   "files.trimFinalNewlines": true,
   "files.trimTrailingWhitespace": true,
   "search.exclude": {
+    "**/node_modules": true,
+    "**/bower_components": true,
+    "**/*.code-search": true,
+    // additional
     "**/go.sum": true,
     "**/logs": true
   },
+  "search.searchOnType": true,
+  "search.searchView.keywordSuggestions": false,
+  "search.showLineNumbers": true,
+  "search.smartCase": false,
   "search.useGlobalIgnoreFiles": true,
   "search.useIgnoreFiles": true,
+  "search.useParentIgnoreFiles": true,
   "update.mode": "none",
   "update.showReleaseNotes": false,
   "window.title": "${rootName}${separator}${profileName}",
   "workbench.colorTheme": "Monokai",
   "workbench.editor.empty.hint": "hidden",
   "workbench.settings.editor": "ui",
+  "workbench.settings.openDefaultSettings": true,
   "workbench.settings.useSplitJSON": false,
   "workbench.startupEditor": "none",
   //
@@ -81,4 +104,11 @@
   //
   "extensions.autoUpdate": false,
   "extensions.autoCheckUpdates": false,
+  "extensions.ignoreRecommendations": true,
+  //
+  // built-in extensions
+  //
+  "git.showProgress": false,
+  "git.terminalAuthentication": false,
+  "html.format.enable": false,
 }
