@@ -2,7 +2,7 @@
 #
 # Bootstrap: install starship.
 
-STARSHIP_VERSION="1.24.0"
+readonly STARSHIP_VERSION="1.24.0"
 
 if type -p "starship" > "/dev/null" 2>&1; then
   if test -n "$(starship --version | grep "${STARSHIP_VERSION}" || true)"; then
@@ -26,5 +26,6 @@ unset ZSH_VERSION
 # do installation
 mkdir -p "${HOME}/bin"
 "${tempfile}" --bin-dir "${HOME}/bin" --version "v${STARSHIP_VERSION}" --yes > "/dev/null" 2>&1
+echo -e "starship v${STARSHIP_VERSION} installed"
 
 rm -rf "${tempfile}"
