@@ -55,6 +55,9 @@ export PYTHON_HISTORY="${HOME}/.local/state/python_history"
 # sonar
 export SONARLINT_USER_HOME="${HOME}/.local/share/sonarlint"
 
+# sqlite
+export SQLITE_HISTORY="${HOME}/.local/state/sqlite_history"
+
 # rust
 export CARGO_HOME="${HOME}/.local/share/cargo"
 
