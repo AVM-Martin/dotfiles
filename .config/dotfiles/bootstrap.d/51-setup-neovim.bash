@@ -7,4 +7,4 @@ if ! type -p "nvim" > "/dev/null" 2>&1; then
   exit 0
 fi
 
-nvim --headless +PlugInstall +qall
+nvim --headless -i NONE -c "PlugInstall" -c "qa"

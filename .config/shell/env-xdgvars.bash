@@ -57,3 +57,7 @@ export SONARLINT_USER_HOME="${HOME}/.local/share/sonarlint"
 
 # rust
 export CARGO_HOME="${HOME}/.local/share/cargo"
+
+# vim (prior 9.1.0327)
+export VIMINIT="source ${HOME}/.config/vim/vimrc"
+#export GVIMINIT="source ${HOME}/.config/vim/gvimrc"

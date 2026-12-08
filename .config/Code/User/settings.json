@@ -30,7 +30,6 @@
   "explorer.excludeGitIgnore": false,
   "files.associations": {
     "*.env": "ini",
-    "*.vim": "lua",
     "*.tfbackend": "opentofu-vars",
     "gitignore": "ignore",
   },

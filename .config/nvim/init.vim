@@ -5,14 +5,23 @@ set noswapfile
 " Helps force plugins to load correctly when it is turned back on below
 " filetype off
 
-" Automatically run PlugInstall if there are missing plugins
+" vim-plug: Automatically run PlugInstall if there are missing plugins
 " See https://github.com/junegunn/vim-plug/wiki/tips#automatic-installation-of-missing-plugins
 autocmd VimEnter * if len(filter(values(g:plugs), '!isdirectory(v:val.dir)'))
 \|   PlugInstall --sync | source $MYVIMRC
 \| endif
 
+
+" vim-plug: Conditional activation
+" See https://github.com/junegunn/vim-plug/wiki/tips#conditional-activation
+function! Cond(cond, ...)
+  let opts = get(a:000, 0, {})
+  return a:cond ? opts : extend(opts, { 'on': [], 'for': [] })
+endfunction
+
+
 " TODO: Load plugins here (pathogen or vundle)
-call plug#begin()
+call plug#begin('~/.local/share/nvim/plugged')
   Plug 'junegunn/vim-plug'
 
   Plug 'preservim/nerdcommenter'
@@ -20,7 +29,8 @@ call plug#begin()
 
   Plug 'tpope/vim-sensible'
   Plug 'editorconfig/editorconfig-vim'
-  Plug 'fatih/vim-go', { 'do': ':GoUpdateBinaries' }
+
+  Plug 'fatih/vim-go', Cond(executable('go'))
 call plug#end()
 
 " The caveat is that you should *never* use PlugUpgrade, and you'll have to restart Vim after vim-plug is updated
@@ -112,12 +122,6 @@ set wrap
 " Or use your leader key + l to toggle on/off
 " map <leader>l :set list!<CR> " Toggle tabs and EOL
 
-" Color scheme (terminal)
-" set t_Co=256
-" set background=dark
-" let g:solarized_termcolors=256
-" let g:solarized_termtrans=1
-" put https://raw.github.com/altercation/vim-colors-solarized/master/colors/solarized.vim
-" in ~/.vim/colors/ and uncomment:
-" colorscheme solarized
-colorscheme vim
+" Color scheme
+set background=dark
+silent! colorscheme vim
