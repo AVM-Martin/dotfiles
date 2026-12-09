@@ -1,6 +1,4 @@
-#!/bin/sh -eu
-#
-# putting shebang to ensure POSIX compliance
+# shellcheck shell=sh
 
 export XDG_CACHE_HOME="${HOME}/.cache"
 export XDG_CONFIG_HOME="${HOME}/.config"

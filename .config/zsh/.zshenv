@@ -1,3 +1,5 @@
+# shellcheck shell=bash # zsh is unsupported
+
 export ZDOTDIR="${HOME}/.config/zsh"
 
 # turn off global compinit on ubuntu

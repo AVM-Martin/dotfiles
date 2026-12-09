@@ -1,3 +1,4 @@
+# shellcheck shell=bash # zsh is unsupported
 # shellcheck disable=SC2154,SC2312
 
 # https://github.com/ohmyzsh/ohmyzsh/blob/master/themes/rkj-repos.zsh-theme

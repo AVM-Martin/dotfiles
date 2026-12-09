@@ -1,6 +1,4 @@
-#!/bin/sh -eu
-#
-# putting shebang to ensure POSIX compliance
+# shellcheck shell=sh
 
 # android
 export ANDROID_USER_HOME="${HOME}/.local/share/android"

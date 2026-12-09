@@ -1,3 +1,5 @@
+# shellcheck shell=bash # zsh is unsupported
+
 # load unified config
 source "${HOME}/.config/shell/login.sh"
 
