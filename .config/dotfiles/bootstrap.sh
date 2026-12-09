@@ -5,7 +5,7 @@
 # Refs: https://github.com/TheLocehiliosan/yadm/blob/0a5e7aa353621bd28a289a50c0f0d61462b18c76/contrib/bootstrap/bootstrap-in-dir
 
 # shellcheck disable=SC1091
-. "${HOME}/.config/shell/env.bash"
+. "${HOME}/.config/shell/env.sh"
 
 # run bootstrap
 

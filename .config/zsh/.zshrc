@@ -62,6 +62,6 @@ export EDITOR='nvim'
 source "${HOME}/.config/zsh/zshrc-aliases.zsh"
 
 # load unified config
-source "${HOME}/.config/shell/rc.bash"
+source "${HOME}/.config/shell/rc.sh"
 
 if test -f "${HOME}/.config/zsh/local.zshrc"; then source "${HOME}/.config/zsh/local.zshrc"; fi

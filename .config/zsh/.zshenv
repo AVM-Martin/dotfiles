@@ -5,6 +5,6 @@ export ZDOTDIR="${HOME}/.config/zsh"
 export skip_global_compinit=1
 
 # load unified config
-source "${HOME}/.config/shell/env.bash"
+source "${HOME}/.config/shell/env.sh"
 
 if test -f "${HOME}/.config/zsh/local.zshenv"; then source "${HOME}/.config/zsh/local.zshenv"; fi
