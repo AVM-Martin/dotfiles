@@ -12,6 +12,9 @@ if test -n "${DOTFILES_MINIMAL:-}"; then
   exit 0
 fi
 
+# shellcheck disable=SC1091
+. "${HOME}/.config/dotfiles/bootstrap.d/helper.sh"
+
 # invoke sudo command before run non-interactive installation
 sudo_if_nonroot echo "hello"
 

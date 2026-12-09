@@ -1,11 +1,11 @@
-#!/bin/bash -eu
+#!/bin/sh -eu
 #
 # Run bootstrap scripts, must be invoked by yadm
 
 YADM_BIN_PATH="${HOME}/.local/lib/yadm/yadm"
 
 if ! test -x "${YADM_BIN_PATH}"; then
-  echo -e "not managed by yadm, skipped"
+  echo "not managed by yadm, skipped"
   exit 0
 fi
 
@@ -17,4 +17,4 @@ mkdir -p "${HOME}/bin"
 ln -sf "${YADM_BIN_PATH}" "${HOME}/bin/yadm"
 
 # call generic dotfiles bootstrapper
-"${HOME}/.config/dotfiles/bootstrap.bash"
+"${HOME}/.config/dotfiles/bootstrap.sh"

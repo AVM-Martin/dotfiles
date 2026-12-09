@@ -27,7 +27,7 @@ dotfiles checkout
 dotfiles submodule update --init
 
 # export DOTFILES_MINIMAL=1
-$HOME/.config/dotfiles/bootstrap
+$HOME/.config/dotfiles/bootstrap.sh
 
 unset DOTFILES_DIR
 ```

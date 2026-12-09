@@ -18,6 +18,6 @@
 
 - shell:
     - description: Run bootstrap scripts
-      command: "$HOME/.config/dotfiles/bootstrap.bash"
+      command: "$HOME/.config/dotfiles/bootstrap.sh"
       stdout: true
       stderr: true

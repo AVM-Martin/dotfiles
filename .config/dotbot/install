@@ -1,4 +1,4 @@
-#!/bin/bash -eu
+#!/bin/sh -eu
 #
 # Bootstrap script for dotbot. Snatched with modification on variable value.
 #
@@ -11,7 +11,7 @@ CONFIG="${BASEDIR}/.config/dotbot/install.conf.yaml"
 DOTBOT_DIR="${BASEDIR}/.local/lib/dotbot"
 
 if ! test -x "${DOTBOT_DIR}/bin/dotbot"; then
-  echo -e "not managed by dotbot, skipped"
+  echo "not managed by dotbot, skipped"
   exit 0
 fi
 
