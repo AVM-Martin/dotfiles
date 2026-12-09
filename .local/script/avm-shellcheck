@@ -8,7 +8,7 @@ NAME="$(basename "$0")"
 PREFIX="\033[1;96m${NAME}\033[0m"
 readonly NAME PREFIX
 
-if ! type -p "shellcheck" > "/dev/null" 2>&1; then
+if ! command -v "shellcheck" > "/dev/null" 2>&1; then
   echo -e "${PREFIX}: command 'shellcheck' is not found"
   exit 127
 fi

@@ -2,7 +2,7 @@
 #
 # Bootstrap: install basic package using homebrew.
 
-if ! type -p "brew" > "/dev/null" 2>&1; then
+if ! command -v "brew" > "/dev/null" 2>&1; then
   echo -e "brew is not installed, skipped"
   exit 0
 fi

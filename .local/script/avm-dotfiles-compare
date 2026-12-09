@@ -10,7 +10,7 @@ readonly awk_nf=' |,|"'
 readonly grep_v='^#\|^$'
 
 function batdiff() {
-  if ! type -p "bat" > "/dev/null" 2>&1; then
+  if ! command -v "bat" > "/dev/null" 2>&1; then
     echo -e "${PREFIX}: command 'bat' is not found, skipped"
     return 0
   fi
@@ -27,7 +27,7 @@ readonly vscodefile="${HOME}/.config/Code/extensions.list"
 
 # brew installation
 function check_brew() {
-  if ! type -p "brew" > "/dev/null" 2>&1; then
+  if ! command -v "brew" > "/dev/null" 2>&1; then
     echo -e "${PREFIX}: command 'brew' is not found, skipped"
     return 0
   fi
@@ -50,7 +50,7 @@ function check_brew() {
 
 # vscode extension
 function check_vscode_extension() {
-  if ! type -p "code" > "/dev/null" 2>&1; then
+  if ! command -v "code" > "/dev/null" 2>&1; then
     echo -e "${PREFIX}: command 'code' is not found, skipped"
     return 0
   fi

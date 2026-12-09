@@ -2,7 +2,7 @@
 #
 # Bootstrap: setup vscode's settings.
 
-if ! type -p "code" > "/dev/null" 2>&1; then
+if ! command -v "code" > "/dev/null" 2>&1; then
   echo -e "vscode is not installed, skipped"
   exit 0
 fi

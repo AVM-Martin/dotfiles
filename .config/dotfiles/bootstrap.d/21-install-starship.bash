@@ -4,7 +4,7 @@
 
 readonly STARSHIP_VERSION="1.24.0"
 
-if type -p "starship" > "/dev/null" 2>&1; then
+if command -v "starship" > "/dev/null" 2>&1; then
   if test -n "$(starship --version | grep "${STARSHIP_VERSION}" || true)"; then
     echo -e "starship (v${STARSHIP_VERSION}) is already installed, skipped"
     exit 0
