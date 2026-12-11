@@ -17,7 +17,10 @@
 Although this is feasible, it is better to use [yadm](readme.md#yadm).
 
 ```bash
+# required  : git
+# additional: -
 DOTFILES_DIR="$HOME/.local/share/dotfiles/bare.git"
+
 alias dotfiles="git --git-dir='$DOTFILES_DIR' --work-tree='$HOME'"
 echo 'alias dotfiles="git --git-dir='$DOTFILES_DIR' --work-tree='$HOME'"' >> "$HOME/.bashrc"
 
@@ -46,10 +49,13 @@ Repo: https://github.com/anishathalye/dotbot
 (`v1.20.1`)
 
 ```bash
+# required  : git
+# additional: python3
 DOTFILES_DIR="$HOME/.local/share/dotfiles"
 
 git clone https://github.com/AVM-Martin/dotfiles $DOTFILES_DIR
 git -C $DOTFILES_DIR submodule update --init --checkout .local/lib/dotbot
+cd $DOTFILES_DIR
 
 # export DOTFILES_MINIMAL=1
 $DOTFILES_DIR/.config/dotbot/install

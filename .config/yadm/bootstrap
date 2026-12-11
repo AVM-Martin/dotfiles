@@ -2,19 +2,20 @@
 #
 # Run bootstrap scripts, must be invoked by yadm
 
-YADM_BIN_PATH="${HOME}/.local/lib/yadm/yadm"
+YADM_DIR="${HOME}/.local/lib/yadm"
 
-if ! test -x "${YADM_BIN_PATH}"; then
+if ! test -x "${YADM_DIR}/yadm"; then
   echo "not managed by yadm, skipped"
   exit 0
 fi
 
 # clone submodules
-"${YADM_BIN_PATH}" submodule update --init
+"${YADM_DIR}/yadm" submodule update --init
+"${YADM_DIR}/yadm" submodule update --init --recursive --checkout "${YADM_DIR}"
 
 # symlink
 mkdir -p "${HOME}/bin"
-ln -sf "${YADM_BIN_PATH}" "${HOME}/bin/yadm"
+ln -sf "${YADM_DIR}/yadm" "${HOME}/bin/yadm"
 
 # call generic dotfiles bootstrapper
 "${HOME}/.config/dotfiles/bootstrap.sh"
