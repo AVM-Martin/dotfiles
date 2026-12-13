@@ -2,6 +2,8 @@
 #
 # Bootstrap: install homebrew.
 
+# shellcheck source-path=SCRIPTDIR/../../../  # points to homedir
+
 if command -v "brew" > "/dev/null" 2>&1; then
   echo -e "brew is already installed, skipped"
   exit 0
@@ -12,7 +14,6 @@ if test -n "${DOTFILES_MINIMAL:-}"; then
   exit 0
 fi
 
-# shellcheck disable=SC1091
 . "${HOME}/.config/dotfiles/bootstrap.d/helper.sh"
 
 # invoke sudo command before run non-interactive installation

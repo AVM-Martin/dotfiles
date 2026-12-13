@@ -1,4 +1,5 @@
 # shellcheck shell=sh
+# shellcheck source-path=SCRIPTDIR/../../  # points to homedir
 
 # load local files
 # shellcheck disable=SC1091

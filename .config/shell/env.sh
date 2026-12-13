@@ -1,4 +1,5 @@
 # shellcheck shell=sh
+# shellcheck source-path=SCRIPTDIR/../../  # points to homedir
 
 export XDG_CACHE_HOME="${HOME}/.cache"
 export XDG_CONFIG_HOME="${HOME}/.config"
@@ -15,7 +16,6 @@ fi
 export GPG_TTY="$(tty)"
 
 # export variables for cleaner homedir
-# shellcheck disable=SC1091
 . "${HOME}/.config/shell/env-xdgvars.sh"
 
 # load local files

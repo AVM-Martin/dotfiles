@@ -1,4 +1,5 @@
 # shellcheck shell=bash # zsh is unsupported
+# shellcheck source-path=SCRIPTDIR/../../  # points to homedir
 
 # Default prompt
 # PS1="%n@%m %1~ %# "
@@ -48,6 +49,7 @@ export HISTSIZE=50000
 export SAVEHIST=50000
 export HISTORY_IGNORE="(cd|clear|exit|htop|less|la|ls|man|pwd)(| *)"
 
+# shellcheck disable=SC1091
 source "${ZSH}/oh-my-zsh.sh"
 
 # User configuration
@@ -68,4 +70,5 @@ source "${HOME}/.config/zsh/zshrc-aliases.zsh"
 # load unified config
 source "${HOME}/.config/shell/rc.sh"
 
+# shellcheck disable=SC1091
 if test -f "${HOME}/.config/zsh/local.zshrc"; then source "${HOME}/.config/zsh/local.zshrc"; fi
