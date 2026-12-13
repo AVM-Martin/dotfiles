@@ -17,3 +17,7 @@ export GPG_TTY="$(tty)"
 # export variables for cleaner homedir
 # shellcheck disable=SC1091
 . "${HOME}/.config/shell/env-xdgvars.sh"
+
+# load local files
+# shellcheck disable=SC1091
+if test -f "${HOME}/.config/shell/local.env.sh"; then . "${HOME}/.config/shell/local.env.sh"; fi
