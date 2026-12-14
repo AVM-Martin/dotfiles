@@ -5,6 +5,8 @@
 #
 # [1]: https://www.jvt.me/posts/2019/06/13/pretty-printing-jwt-openssl/
 
+# shellcheck source-path=SCRIPTDIR/../../  # points to homedir
+
 NAME="$(basename "${0}")"
 PREFIX="\033[1;96m${NAME}\033[0m"
 readonly NAME PREFIX

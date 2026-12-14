@@ -2,6 +2,8 @@
 #
 # Bootstrap: install starship.
 
+# shellcheck source-path=SCRIPTDIR/../../../  # points to homedir
+
 readonly STARSHIP_VERSION="1.24.0"
 
 if command -v "starship" > "/dev/null" 2>&1; then

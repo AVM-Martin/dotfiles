@@ -1,4 +1,5 @@
 # shellcheck shell=bash # zsh is unsupported
+# shellcheck source-path=SCRIPTDIR/../../  # points to homedir
 
 alias ls="ls --color=auto"
 alias ll="ls --color=auto -l"

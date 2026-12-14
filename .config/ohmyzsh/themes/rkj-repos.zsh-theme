@@ -1,4 +1,5 @@
 # shellcheck shell=bash # zsh is unsupported
+# shellcheck source-path=SCRIPTDIR/../../../  # points to homedir
 # shellcheck disable=SC2034 # used by other scripts
 # shellcheck disable=SC2154 # global variable
 

@@ -1,4 +1,5 @@
 # shellcheck shell=sh
+# shellcheck source-path=SCRIPTDIR/../../  # points to homedir
 
 # android
 export ANDROID_USER_HOME="${HOME}/.local/share/android"

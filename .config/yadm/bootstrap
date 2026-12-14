@@ -2,6 +2,8 @@
 #
 # Run bootstrap scripts, must be invoked by yadm
 
+# shellcheck source-path=SCRIPTDIR/../../  # points to homedir
+
 YADM_DIR="${HOME}/.local/lib/yadm"
 
 if ! test -x "${YADM_DIR}/yadm"; then

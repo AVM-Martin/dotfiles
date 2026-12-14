@@ -2,6 +2,8 @@
 #
 # Bootstrap: install basic package using homebrew.
 
+# shellcheck source-path=SCRIPTDIR/../../../  # points to homedir
+
 if ! command -v "brew" > "/dev/null" 2>&1; then
   echo -e "brew is not installed, skipped"
   exit 0

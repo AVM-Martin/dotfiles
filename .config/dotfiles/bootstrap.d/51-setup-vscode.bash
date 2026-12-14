@@ -2,6 +2,8 @@
 #
 # Bootstrap: setup vscode's settings.
 
+# shellcheck source-path=SCRIPTDIR/../../../  # points to homedir
+
 if ! command -v "code" > "/dev/null" 2>&1; then
   echo -e "vscode is not installed, skipped"
   exit 0

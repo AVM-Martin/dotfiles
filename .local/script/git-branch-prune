@@ -5,6 +5,8 @@
 #
 # [1]: https://www.erikschierboom.com/2020/02/17/cleaning-up-local-git-branches-deleted-on-a-remote/
 
+# shellcheck source-path=SCRIPTDIR/../../  # points to homedir
+
 NAME="$(basename "${0}")"
 PREFIX="\033[1;96m${NAME}\033[0m"
 readonly NAME PREFIX

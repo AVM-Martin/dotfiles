@@ -2,6 +2,8 @@
 #
 # A wrapper of some self-made custom commands.
 
+# shellcheck source-path=SCRIPTDIR/../../  # points to homedir
+
 NAME="$(basename "${0}")"
 PREFIX="\033[1;96m${NAME}\033[0m"
 readonly NAME PREFIX
