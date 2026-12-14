@@ -13,17 +13,54 @@ if ! command -v "shellcheck" > "/dev/null" 2>&1; then
   exit 127
 fi
 
-function shellcheck_from_file() {
-  if ! test -f "${1}"; then
-    echo -e "${PREFIX}: file '${1}' not found"
-    return 1
-  fi
+OPTIONS=()
+POSITIONAL_ARGS=()
 
-  (grep -v '^#' "${1}" || true) | xargs -I % bash -c "shellcheck %"
-}
-
-# loop args
 while (( $# > 0 )); do
-  shellcheck_from_file "${1}"
-  shift
+  case "${1}" in
+    -h|--help)
+      echo -e "${PREFIX}: run shellcheck on files listed inside given filename arguments."
+      echo -e "${PREFIX}: the following are the original shellcheck help:"
+      shellcheck --help
+      exit 0
+      ;;
+    --list-optional|-V|--version)
+      shellcheck "${1}"
+      exit 0
+      ;;
+
+    -a|--check-sourced|--norc|-x|--external-sources)
+      # option without value
+      OPTIONS+=("${1}")
+      shift
+      ;;
+    -*=*)
+      # option with "key=value" format
+      OPTIONS+=("${1}")
+      shift
+      ;;
+    -*)
+      # option with "key value" format
+      OPTIONS+=("${1}")
+      shift
+      OPTIONS+=("${1}")
+      shift
+      ;;
+
+    *)
+      if ! test -f "${1}"; then
+        echo -e "${PREFIX}: file '${1}' not found, skipped" >&2
+      else
+        while IFS= read -r filename; do
+          POSITIONAL_ARGS+=("${filename}")
+        done < <(grep -v '^#' "${1}" || true)
+      fi
+      shift
+      ;;
+  esac
 done
+
+set -- "${OPTIONS[*]+"${OPTIONS[*]}"}" "${POSITIONAL_ARGS[@]+"${POSITIONAL_ARGS[@]}"}"
+
+# shellcheck disable=SC2068  # intentional for filename expansion
+shellcheck $@
