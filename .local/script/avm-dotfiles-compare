@@ -2,7 +2,7 @@
 #
 # Check listed apps/extensions on bootstrap files against the actual state.
 
-NAME="$(basename "$0")"
+NAME="$(basename "${0}")"
 PREFIX="\033[1;96m${NAME}\033[0m"
 readonly NAME PREFIX
 

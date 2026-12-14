@@ -2,14 +2,14 @@
 #
 # A wrapper of some self-made custom commands.
 
-NAME="$(basename "$0")"
+NAME="$(basename "${0}")"
 PREFIX="\033[1;96m${NAME}\033[0m"
 readonly NAME PREFIX
 
 readonly VERSION="0.1.0"
 
 readonly subcommand="${1:-help}"
-set -- "${@:2}"
+shift
 
 case "${subcommand}" in
   -h|--help|help)

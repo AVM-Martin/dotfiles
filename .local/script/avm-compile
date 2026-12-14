@@ -6,7 +6,7 @@
 # Arguments:
 #   filename (default: "solution.cpp")
 
-NAME="$(basename "$0")"
+NAME="$(basename "${0}")"
 PREFIX="\033[1;96m${NAME}\033[0m"
 readonly NAME PREFIX
 

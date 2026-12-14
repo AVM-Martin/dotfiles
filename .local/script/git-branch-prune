@@ -5,7 +5,7 @@
 #
 # [1]: https://www.erikschierboom.com/2020/02/17/cleaning-up-local-git-branches-deleted-on-a-remote/
 
-NAME="$(basename "$0")"
+NAME="$(basename "${0}")"
 PREFIX="\033[1;96m${NAME}\033[0m"
 readonly NAME PREFIX
 
@@ -13,7 +13,7 @@ dryrun=1
 fetch=1
 
 while (( $# > 0 )); do
-  case "$1" in
+  case "${1}" in
     -h|--help)
       echo -e "${PREFIX}: delete gone branches from a local repository."
       echo -e ""
@@ -36,7 +36,7 @@ while (( $# > 0 )); do
       shift # past argument
       ;;
     *)
-      echo -e "${PREFIX}: unrecognize argument $1"
+      echo -e "${PREFIX}: unrecognize argument ${1}"
       exit 1
       ;;
   esac

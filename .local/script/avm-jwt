@@ -5,7 +5,7 @@
 #
 # [1]: https://www.jvt.me/posts/2019/06/13/pretty-printing-jwt-openssl/
 
-NAME="$(basename "$0")"
+NAME="$(basename "${0}")"
 PREFIX="\033[1;96m${NAME}\033[0m"
 readonly NAME PREFIX
 
