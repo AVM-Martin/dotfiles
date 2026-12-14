@@ -14,15 +14,15 @@ if [[ "$(uname -s || true)" == "Darwin" ]]; then
 
   mkdir -p "${CONFIG_MACOS_HOME}/User/"
 
-  # shellcheck disable=SC2312
-  find "${CONFIG_LINUX_HOME}" -mindepth 1 -maxdepth 1 | while IFS= read -r linked; do
+  (find "${CONFIG_LINUX_HOME}" -mindepth 1 -maxdepth 1 || true) | while IFS= read -r linked; do
     ln -sf "${linked}" "${CONFIG_MACOS_HOME}/User/"
   done
 fi
 
 # install vscode extensions (exclude empty lines and '#'-prefixed comments)
-# shellcheck disable=SC2312
-grep -v '^#\|^$' "${HOME}/.config/Code/extensions.list" | while IFS= read -r ext; do
-  code --install-extension "${ext}" \
-    | (grep --color=never "Extension '${ext%\@*}' v[^ ]\+ was successfully installed." || true)
+(grep -v '^#\|^$' "${HOME}/.config/Code/extensions.list" || true) | while IFS= read -r ext; do
+  tempfile=$(mktemp)
+  code --install-extension "${ext}" > "${tempfile}"
+  grep --color=never "Extension '${ext%\@*}' v[^ ]\+ was successfully installed." "${tempfile}" || true
+  rm "${tempfile}"
 done

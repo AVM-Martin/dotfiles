@@ -28,4 +28,4 @@ mkdir -p "${HOME}/bin"
 "${tempfile}" --bin-dir "${HOME}/bin" --version "v${STARSHIP_VERSION}" --yes > "/dev/null" 2>&1
 echo -e "starship v${STARSHIP_VERSION} installed"
 
-rm -rf "${tempfile}"
+rm "${tempfile}"

@@ -12,7 +12,6 @@
 
 readonly BOOTSTRAP_D="${HOME}/.config/dotfiles/bootstrap.d"
 
-# shellcheck disable=SC2312
 find -L "${BOOTSTRAP_D}" -type f -name "[0-9][0-9]-*" | sort | while IFS= read -r bootstrap; do
   if test -x "${bootstrap}"; then
     printf "\033[1;96m%s\033[0m: execute\n" "$(basename "${bootstrap}")" >&2

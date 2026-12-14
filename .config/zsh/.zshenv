@@ -8,5 +8,5 @@ export skip_global_compinit=1
 # load unified config
 source "${HOME}/.config/shell/env.sh"
 
-# shellcheck disable=SC1091
+# shellcheck disable=SC1091 # ignore inexist file error
 if test -f "${HOME}/.config/zsh/local.zshenv"; then source "${HOME}/.config/zsh/local.zshenv"; fi

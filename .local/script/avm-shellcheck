@@ -19,8 +19,7 @@ function shellcheck_from_file() {
     return 1
   fi
 
-  # shellcheck disable=SC2312
-  grep -v '^#' "${1}" | xargs -I % bash -c "shellcheck %"
+  (grep -v '^#' "${1}" || true) | xargs -I % bash -c "shellcheck %"
 }
 
 # loop args

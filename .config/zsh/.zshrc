@@ -6,9 +6,7 @@
 
 # If you come from bash you might have to change your $PATH.
 export PATH="${HOME}/bin:${HOME}/.local/script${PATH:+:${PATH}}"
-
-# shellcheck disable=SC2034
-typeset -U path
+typeset -U PATH
 
 export ZSH="${HOME}/.local/lib/ohmyzsh"
 export ZSH_CUSTOM="${HOME}/.config/ohmyzsh"
@@ -49,7 +47,7 @@ export HISTSIZE=50000
 export SAVEHIST=50000
 export HISTORY_IGNORE="(cd|clear|exit|htop|less|la|ls|man|pwd)(| *)"
 
-# shellcheck disable=SC1091
+# shellcheck source=/dev/null # no need to follow external library
 source "${ZSH}/oh-my-zsh.sh"
 
 # User configuration
@@ -70,5 +68,5 @@ source "${HOME}/.config/zsh/zshrc-aliases.zsh"
 # load unified config
 source "${HOME}/.config/shell/rc.sh"
 
-# shellcheck disable=SC1091
+# shellcheck disable=SC1091 # ignore inexist file error
 if test -f "${HOME}/.config/zsh/local.zshrc"; then source "${HOME}/.config/zsh/local.zshrc"; fi

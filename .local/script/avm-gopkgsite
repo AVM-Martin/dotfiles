@@ -41,6 +41,6 @@ done
 
 set -- "${POSITIONAL_ARGS[@]+"${POSITIONAL_ARGS[@]}"}"
 
-# shellcheck disable=SC2154
+# shellcheck disable=SC2154 # GOPATH is already declared as env variable
 cd "${GOPATH}/src" || exit 1
 pkgsite -http "0.0.0.0:${port}" "$@"

@@ -15,9 +15,8 @@ function batdiff() {
     return 0
   fi
 
-  # shellcheck disable=SC2312
-  diff --color=always <(sort < "${2}") <(sort < "${3}") \
-    | grep -e "\(>\|<\) " \
+  (diff --color=always <(sort < "${2}") <(sort < "${3}") || true) \
+    | (grep -e "\(>\|<\) " || true) \
     | bat --language diff --paging never --file-name "${1}"
 }
 
@@ -32,20 +31,17 @@ function check_brew() {
     return 0
   fi
 
-  # shellcheck disable=SC2312
   batdiff "Brewfile vs actual installation (brew)" \
-    <(awk -F "${awk_nf}" '{if ($1 == "brew") { print $3 } }' "${homebrewfile}") \
-    <(brew list --installed-on-request)
+    <(awk -F "${awk_nf}" '{if ($1 == "brew") { print $3 } }' "${homebrewfile}" || true) \
+    <(brew list --installed-on-request || true)
 
-  # shellcheck disable=SC2312
   batdiff "Brewfile vs actual installation (cask)" \
-    <(awk -F "${awk_nf}" '{if ($1 == "cask") { print $3 } }' "${homebrewfile}") \
-    <(brew list --cask -1)
+    <(awk -F "${awk_nf}" '{if ($1 == "cask") { print $3 } }' "${homebrewfile}" || true) \
+    <(brew list --cask -1 || true)
 
-  # shellcheck disable=SC2312
   batdiff "Brewfile vs actual installation (mas)" \
-    <(awk -F "${awk_nf}" '{if ($1 == "mas") { print $7, $3 } }' "${homebrewfile}") \
-    <(mas list | awk '{ print $1, $2 }')
+    <(awk -F "${awk_nf}" '{if ($1 == "mas") { print $7, $3 } }' "${homebrewfile}" || true) \
+    <((mas list || true) | (awk '{ print $1, $2 }' || true))
 }
 
 # vscode extension
@@ -55,10 +51,9 @@ function check_vscode_extension() {
     return 0
   fi
 
-  # shellcheck disable=SC2312
   batdiff "vscode extensions.list vs actual installation" \
-    <(grep -v "${grep_v}" "${vscodefile}") \
-    <(code --list-extensions --show-versions)
+    <(grep -v "${grep_v}" "${vscodefile}" || true) \
+    <(code --list-extensions --show-versions || true)
 }
 
 
