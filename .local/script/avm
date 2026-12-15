@@ -34,7 +34,7 @@ case "${subcommand}" in
 esac
 
 if ! command -v "${NAME}-${subcommand}" > "/dev/null" 2>&1; then
-  echo -e "${PREFIX}: command '${NAME}-${subcommand}' is not found"
+  echo -e "${PREFIX}: command '${NAME}-${subcommand}' is not found" >&2
   exit 127
 fi
 

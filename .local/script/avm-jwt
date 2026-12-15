@@ -27,7 +27,7 @@ for part in 1 2; do
 
   # don't decode further if this is an encrypted JWT (JWE)
   if (( part == 1 )) && grep '"enc":' <<< "${msg}" > /dev/null ; then
-    >&2 echo -e "${PREFIX}: encrypted"
+    echo -e "${PREFIX}: encrypted" >&2 # warn-only
     exit 0
   fi
 done

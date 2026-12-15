@@ -43,7 +43,7 @@ case "${lang}" in
     execute="go run ${filename}"
     ;;
   *)
-    echo -e "${PREFIX}: unrecognized programming language"
+    echo -e "${PREFIX}: unrecognized programming language" >&2
     exit 1
     ;;
 esac

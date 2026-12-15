@@ -11,7 +11,7 @@ PREFIX="\033[1;96m${NAME}\033[0m"
 readonly NAME PREFIX
 
 if ! command -v "shellcheck" > "/dev/null" 2>&1; then
-  echo -e "${PREFIX}: command 'shellcheck' is not found"
+  echo -e "${PREFIX}: command 'shellcheck' is not found" >&2
   exit 127
 fi
 
@@ -51,7 +51,7 @@ while (( $# > 0 )); do
 
     *)
       if ! test -f "$1"; then
-        echo -e "${PREFIX}: file '$1' not found, skipped" >&2
+        echo -e "${PREFIX}: file '$1' not found, skipped" >&2 # warn-only
       else
         while IFS= read -r filename; do
           POSITIONAL_ARGS+=("${filename}")

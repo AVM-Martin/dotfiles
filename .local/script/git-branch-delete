@@ -11,7 +11,7 @@ readonly NAME PREFIX
 readonly branch_checkout="${1:-}"
 
 if test -z "${branch_checkout}"; then
-  echo -e "${PREFIX}: checkout branch name required"
+  echo -e "${PREFIX}: checkout branch name required" >&2
   exit 1
 fi
 
@@ -19,7 +19,7 @@ branch_delete=$(git branch --show-current)
 readonly branch_delete
 
 if test -z "${branch_delete}"; then
-  echo -e "${PREFIX}: 'HEAD' has not associated with any branch"
+  echo -e "${PREFIX}: 'HEAD' has not associated with any branch" >&2
   exit 1
 fi
 
