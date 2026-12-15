@@ -7,7 +7,7 @@
 
 # shellcheck source-path=SCRIPTDIR/../../  # points to homedir
 
-NAME="$(basename "${0}")"
+NAME="$(basename "$0")"
 PREFIX="\033[1;96m${NAME}\033[0m"
 readonly NAME PREFIX
 
@@ -20,7 +20,7 @@ POSITIONAL_ARGS=()
 port="8080"
 
 while (( $# > 0 )); do
-  case "${1}" in
+  case "$1" in
     -h|--help)
       echo -e "${PREFIX}: run golang's pkgsite in local."
       echo -e ""
@@ -31,11 +31,11 @@ while (( $# > 0 )); do
       ;;
     -p|--port)
       shift
-      port="${1}"
+      port="$1"
       shift
       ;;
     *)
-      POSITIONAL_ARGS+=("${1}")
+      POSITIONAL_ARGS+=("$1")
       shift
       ;;
   esac

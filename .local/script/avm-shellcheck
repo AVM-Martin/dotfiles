@@ -6,7 +6,7 @@
 
 # shellcheck source-path=SCRIPTDIR/../../  # points to homedir
 
-NAME="$(basename "${0}")"
+NAME="$(basename "$0")"
 PREFIX="\033[1;96m${NAME}\033[0m"
 readonly NAME PREFIX
 
@@ -19,7 +19,7 @@ OPTIONS=()
 POSITIONAL_ARGS=()
 
 while (( $# > 0 )); do
-  case "${1}" in
+  case "$1" in
     -h|--help)
       echo -e "${PREFIX}: run shellcheck on files listed inside given filename arguments."
       echo -e "${PREFIX}: the following are the original shellcheck help:"
@@ -27,35 +27,35 @@ while (( $# > 0 )); do
       exit 0
       ;;
     --list-optional|-V|--version)
-      shellcheck "${1}"
+      shellcheck "$1"
       exit 0
       ;;
 
     -a|--check-sourced|--norc|-x|--external-sources)
       # option without value
-      OPTIONS+=("${1}")
+      OPTIONS+=("$1")
       shift
       ;;
     -*=*)
       # option with "key=value" format
-      OPTIONS+=("${1}")
+      OPTIONS+=("$1")
       shift
       ;;
     -*)
       # option with "key value" format
-      OPTIONS+=("${1}")
+      OPTIONS+=("$1")
       shift
-      OPTIONS+=("${1}")
+      OPTIONS+=("$1")
       shift
       ;;
 
     *)
-      if ! test -f "${1}"; then
-        echo -e "${PREFIX}: file '${1}' not found, skipped" >&2
+      if ! test -f "$1"; then
+        echo -e "${PREFIX}: file '$1' not found, skipped" >&2
       else
         while IFS= read -r filename; do
           POSITIONAL_ARGS+=("${filename}")
-        done < <(grep -v '^#' "${1}" || true)
+        done < <(grep -v '^#' "$1" || true)
       fi
       shift
       ;;

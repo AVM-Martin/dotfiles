@@ -23,4 +23,4 @@ git -C "${BASEDIR}" submodule update --init --recursive --checkout "${DOTBOT_DIR
 # symlink
 ln -sf "${BASEDIR}/.config/dotbot/install" "${BASEDIR}/install"
 
-"${DOTBOT_DIR}/bin/dotbot" -d "${BASEDIR}" -c "${CONFIG}" "${@}"
+"${DOTBOT_DIR}/bin/dotbot" -d "${BASEDIR}" -c "${CONFIG}" "$@"
