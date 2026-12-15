@@ -4,6 +4,8 @@
 
 # shellcheck source-path=SCRIPTDIR/../../../  # points to homedir
 
+source "${HOME}/.local/lib/posix-helper/defer.sh"
+
 readonly STARSHIP_VERSION="1.24.0"
 
 if command -v "starship" > "/dev/null" 2>&1; then
@@ -19,6 +21,8 @@ if test -n "${DOTFILES_MINIMAL:-}"; then
 fi
 
 tempfile=$(mktemp)
+defer rm "${tempfile}"
+
 curl -fsSLo "${tempfile}" https://starship.rs/install.sh
 chmod u+x "${tempfile}"
 
@@ -29,5 +33,3 @@ unset ZSH_VERSION
 mkdir -p "${HOME}/bin"
 "${tempfile}" --bin-dir "${HOME}/bin" --version "v${STARSHIP_VERSION}" --yes > "/dev/null" 2>&1
 echo -e "starship v${STARSHIP_VERSION} installed"
-
-rm "${tempfile}"

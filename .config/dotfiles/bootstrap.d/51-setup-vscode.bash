@@ -4,6 +4,8 @@
 
 # shellcheck source-path=SCRIPTDIR/../../../  # points to homedir
 
+source "${HOME}/.local/lib/posix-helper/defer.sh"
+
 if ! command -v "code" > "/dev/null" 2>&1; then
   echo -e "vscode is not installed, skipped"
   exit 0
@@ -22,9 +24,10 @@ if [[ "$(uname -s || true)" == "Darwin" ]]; then
 fi
 
 # install vscode extensions (exclude empty lines and '#'-prefixed comments)
-(grep -v '^#\|^$' "${HOME}/.config/Code/extensions.list" || true) | while IFS= read -r ext; do
+while IFS= read -r ext; do
   tempfile=$(mktemp)
+  defer rm "${tempfile}"
+
   code --install-extension "${ext}" > "${tempfile}"
   grep --color=never "Extension '${ext%\@*}' v[^ ]\+ was successfully installed." "${tempfile}" || true
-  rm "${tempfile}"
-done
+done < <(grep -v '^#\|^$' "${HOME}/.config/Code/extensions.list" || true)

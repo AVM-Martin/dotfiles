@@ -14,7 +14,7 @@ if test -n "${DOTFILES_MINIMAL:-}"; then
   exit 0
 fi
 
-. "${HOME}/.config/dotfiles/bootstrap.d/helper.sh"
+. "${HOME}/.local/lib/posix-helper/sudo.sh"
 
 # invoke sudo command before run non-interactive installation
 sudo_if_nonroot echo "hello"

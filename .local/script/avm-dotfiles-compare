@@ -8,20 +8,10 @@ NAME="$(basename "$0")"
 PREFIX="\033[1;96m${NAME}\033[0m"
 readonly NAME PREFIX
 
+source "${HOME}/.local/lib/posix-helper/batdiff.sh"
+
 readonly awk_nf=' |,|"'
 readonly grep_v='^#\|^$'
-
-function batdiff() {
-  if ! command -v "bat" > "/dev/null" 2>&1; then
-    echo -e "${PREFIX}: command 'bat' is not found, skipped"
-    return 0
-  fi
-
-  (diff --color=always <(sort < "${2}") <(sort < "${3}") || true) \
-    | (grep -e "\(>\|<\) " || true) \
-    | bat --language diff --paging never --file-name "${1}"
-}
-
 
 readonly homebrewfile="${HOME}/.config/dotfiles/bootstrap.d/Brewfile"
 readonly vscodefile="${HOME}/.config/Code/extensions.list"
@@ -34,16 +24,16 @@ function check_brew() {
   fi
 
   batdiff "Brewfile vs actual installation (brew)" \
-    <(awk -F "${awk_nf}" '{if ($1 == "brew") { print $3 } }' "${homebrewfile}" || true) \
-    <(brew list --installed-on-request || true)
+    <((awk -F "${awk_nf}" '{if ($1 == "brew") { print $3 } }' "${homebrewfile}" || true) | (sort || true)) \
+    <((brew list --installed-on-request || true) | (sort || true))
 
   batdiff "Brewfile vs actual installation (cask)" \
-    <(awk -F "${awk_nf}" '{if ($1 == "cask") { print $3 } }' "${homebrewfile}" || true) \
-    <(brew list --cask -1 || true)
+    <((awk -F "${awk_nf}" '{if ($1 == "cask") { print $3 } }' "${homebrewfile}" || true) | (sort || true)) \
+    <((brew list --cask -1 || true) | (sort || true))
 
   batdiff "Brewfile vs actual installation (mas)" \
-    <(awk -F "${awk_nf}" '{if ($1 == "mas") { print $7, $3 } }' "${homebrewfile}" || true) \
-    <((mas list || true) | (awk '{ print $1, $2 }' || true))
+    <((awk -F "${awk_nf}" '{if ($1 == "mas") { print $7, $3 } }' "${homebrewfile}" || true) | (sort || true)) \
+    <((mas list || true) | (awk '{ print $1, $2 }' || true) | (sort || true))
 }
 
 # vscode extension
@@ -54,8 +44,8 @@ function check_vscode_extension() {
   fi
 
   batdiff "vscode extensions.list vs actual installation" \
-    <(grep -v "${grep_v}" "${vscodefile}" || true) \
-    <(code --list-extensions --show-versions || true)
+    <((grep -v "${grep_v}" "${vscodefile}" || true) | (sort || true)) \
+    <((code --list-extensions --show-versions || true) | (sort || true))
 }
 
 
