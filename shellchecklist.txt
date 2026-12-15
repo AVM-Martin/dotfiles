@@ -1,0 +1,16 @@
+.config/dotbot/install
+.config/dotfiles/bootstrap.d/*.bash
+.config/dotfiles/bootstrap.d/*.sh
+.config/dotfiles/bootstrap.sh
+.config/ohmyzsh/themes/rkj-repos.zsh-theme
+.config/shell/*.sh
+.config/yadm/bootstrap
+.config/zsh/.zlogin
+.config/zsh/.zlogout
+.config/zsh/.zprofile
+.config/zsh/.zshenv
+.config/zsh/.zshrc
+.config/zsh/*.zsh
+.local/lib/posix-helper/*.sh
+.local/script/*
+.zshenv
