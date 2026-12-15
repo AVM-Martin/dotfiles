@@ -36,6 +36,9 @@
 [log]
 	date = iso8601-strict
 
+[merge]
+	conflictStyle = zdiff3
+
 [pager]
 	branch = false
 
@@ -62,6 +65,7 @@
 
 [include]
 	path = ~/.config/git/config-alias.gitconfig
+	path = ~/.config/git/config-delta.gitconfig
 	path = ~/.config/git/config-url.gitconfig
 
 # gitbare-related config

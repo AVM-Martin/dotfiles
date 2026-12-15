@@ -8,6 +8,9 @@
 /sonarlint/
 /terminfo/
 
+# delta
+/delta/lesshst
+
 # golang
 /go/pkg/
 /go/src/

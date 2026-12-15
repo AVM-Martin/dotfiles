@@ -1,0 +1,29 @@
+# # TODO: find out how to use this config only if delta is installed
+# [interactive]
+# 	diffFilter = delta --color-only
+
+[pager]
+	delta = delta
+
+[alias]
+	delta = !"git $@ && :"
+
+[delta]
+	navigate = true
+	side-by-side = true
+	tabs = 4
+	# true-color = always
+	features = unobtrusive-line-numbers decorations
+
+[delta "unobtrusive-line-numbers"]
+	line-numbers = true
+	# line-numbers-minus-style = "bold"
+	# line-numbers-plus-style = "bold"
+
+[delta "decorations"]
+	dark = true
+	file-style = bold yellow
+	file-decoration-style = yellow box
+	# hunk-header-style = bold yellow
+	hunk-header-decoration-style = yellow box
+	# syntax-theme = Github
