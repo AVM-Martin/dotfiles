@@ -1,10 +1,12 @@
-#!/bin/sh -eu
+#!/bin/sh
 #
 # Bootstrap script for dotbot. Snatched with modification on variable value.
 #
 # Refs: https://github.com/anishathalye/dotbot/blob/840cd164d20713a8e34f3aeb4ab1121c9745fad9/tools/git-submodule/install
 
 # shellcheck source-path=SCRIPTDIR/../../  # points to homedir
+
+set -eu
 
 # dotfiles root repository absolute path
 BASEDIR="$(git rev-parse --show-toplevel 2> /dev/null || echo "/dev/null")"

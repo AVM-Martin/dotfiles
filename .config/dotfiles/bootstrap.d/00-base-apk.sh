@@ -1,8 +1,10 @@
-#!/bin/sh -eu
+#!/bin/sh
 #
 # Bootstrap: install base package using apk (alpine linux).
 
 # shellcheck source-path=SCRIPTDIR/../../../  # points to homedir
+
+set -eu
 
 if ! command -v "apk" > "/dev/null" 2>&1; then
   echo "not managed by apk, skipped"

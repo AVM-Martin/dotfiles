@@ -1,8 +1,10 @@
-#!/bin/sh -eu
+#!/bin/sh
 #
 # Run bootstrap scripts, must be invoked by yadm
 
 # shellcheck source-path=SCRIPTDIR/../../  # points to homedir
+
+set -eu
 
 YADM_DIR="${HOME}/.local/lib/yadm"
 

@@ -1,10 +1,12 @@
-#!/bin/sh -eu
+#!/bin/sh
 #
 # Run bootstrap scripts inside `./bootstrap.d/`. Snatched with heavy modification.
 #
 # Refs: https://github.com/TheLocehiliosan/yadm/blob/0a5e7aa353621bd28a289a50c0f0d61462b18c76/contrib/bootstrap/bootstrap-in-dir
 
 # shellcheck source-path=SCRIPTDIR/../../  # points to homedir
+
+set -eu
 
 . "${HOME}/.config/shell/env.sh"
 

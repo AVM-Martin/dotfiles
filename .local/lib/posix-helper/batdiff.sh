@@ -1,8 +1,10 @@
-#!/bin/sh -eu
+#!/bin/sh
 #
 # POSIX-compatible helper: display rich-text diff (inside bat).
 
 # shellcheck source-path=SCRIPTDIR/../../../  # points to homedir
+
+set -eu
 
 batdiff() {
   if ! command -v "bat" > "/dev/null" 2>&1; then

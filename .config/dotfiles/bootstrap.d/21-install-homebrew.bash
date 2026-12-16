@@ -1,8 +1,10 @@
-#!/bin/bash -eu
+#!/usr/bin/env bash
 #
 # Bootstrap: install homebrew.
 
 # shellcheck source-path=SCRIPTDIR/../../../  # points to homedir
+
+set -euo pipefail
 
 if command -v "brew" > "/dev/null" 2>&1; then
   echo -e "brew is already installed, skipped"

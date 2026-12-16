@@ -1,8 +1,10 @@
-#!/bin/bash -eu
+#!/usr/bin/env bash
 #
 # Bootstrap: install starship.
 
 # shellcheck source-path=SCRIPTDIR/../../../  # points to homedir
+
+set -euo pipefail
 
 source "${HOME}/.local/lib/posix-helper/defer.sh"
 

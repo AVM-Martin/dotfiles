@@ -1,4 +1,4 @@
-#!/bin/bash -eu
+#!/usr/bin/env bash
 #
 # Compile-and-run or interpret standalone source code.
 # Source code will be executed with pre-defined flags/args.
@@ -7,6 +7,8 @@
 #   filename (default: "solution.cpp")
 
 # shellcheck source-path=SCRIPTDIR/../../  # points to homedir
+
+set -euo pipefail
 
 NAME="$(basename "$0")"
 PREFIX="\033[1;96m${NAME}\033[0m"

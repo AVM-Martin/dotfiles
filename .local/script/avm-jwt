@@ -1,4 +1,4 @@
-#!/bin/bash -eu
+#!/usr/bin/env bash
 #
 # Decode JWT token locally, because it may contains sensitive data.
 # Inspired from [1] with modifications.
@@ -6,6 +6,8 @@
 # [1]: https://www.jvt.me/posts/2019/06/13/pretty-printing-jwt-openssl/
 
 # shellcheck source-path=SCRIPTDIR/../../  # points to homedir
+
+set -euo pipefail
 
 NAME="$(basename "$0")"
 PREFIX="\033[1;96m${NAME}\033[0m"

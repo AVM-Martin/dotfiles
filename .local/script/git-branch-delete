@@ -1,8 +1,10 @@
-#!/bin/bash -eu
+#!/usr/bin/env bash
 #
 # Delete current branch and switch to given branch.
 
 # shellcheck source-path=SCRIPTDIR/../../  # points to homedir
+
+set -euo pipefail
 
 NAME="$(basename "$0")"
 PREFIX="\033[1;96m${NAME}\033[0m"

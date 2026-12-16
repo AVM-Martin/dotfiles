@@ -1,8 +1,10 @@
-#!/bin/sh -eu
+#!/bin/sh
 #
 # POSIX-compatible helper: defer function.
 
 # shellcheck source-path=SCRIPTDIR/../../../  # points to homedir
+
+set -eu
 
 _DEFER_CMDS=""
 
