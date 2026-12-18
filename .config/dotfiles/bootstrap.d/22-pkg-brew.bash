@@ -12,4 +12,4 @@ if ! command -v "brew" > "/dev/null" 2>&1; then
 fi
 
 # install complete list
-brew bundle --quiet --no-upgrade --file "${HOME}/.config/dotfiles/bootstrap.d/Brewfile"
+brew bundle install --quiet --no-upgrade --file="${HOME}/.config/dotfiles/bootstrap.d/Brewfile"

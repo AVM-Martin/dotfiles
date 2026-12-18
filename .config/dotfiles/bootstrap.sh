@@ -18,7 +18,7 @@ find -L "${BOOTSTRAP_D}" -type f -name "[0-9][0-9]-*" | sort | while IFS= read -
   if test -x "${bootstrap}"; then
     printf "\033[1;96m%s\033[0m: execute\n" "$(basename "${bootstrap}")"
 
-    if ! "${bootstrap}"; then
+    if ! "${bootstrap}" < /dev/null; then
       echo "Error: bootstrap '${bootstrap}' failed" >&2
       exit 1
     fi
