@@ -6,6 +6,8 @@
 
 set -euo pipefail
 
+source "${HOME}/.local/lib/posix-helper/sudo.sh"
+
 if command -v "brew" > "/dev/null" 2>&1; then
   echo -e "brew is already installed, skipped"
   exit 0
@@ -20,8 +22,6 @@ if (ldd --version 2>&1 || true) | grep -i "musl" > "/dev/null"; then
   echo -e "musl detected instead of glibc, skipped"
   exit 0
 fi
-
-. "${HOME}/.local/lib/posix-helper/sudo.sh"
 
 # invoke sudo command before run non-interactive installation
 sudo_if_nonroot echo "hello"
