@@ -16,4 +16,4 @@ fi
 sudo_if_nonroot apt update
 sudo_if_nonroot apt install --no-upgrade --yes git
 sudo_if_nonroot apt install --no-upgrade --yes curl bash
-sudo_if_nonroot apt install --no-upgrade --yes ruby
+sudo_if_nonroot apt install --no-upgrade --yes zsh

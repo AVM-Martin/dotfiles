@@ -16,4 +16,4 @@ fi
 sudo_if_nonroot apk fix
 sudo_if_nonroot apk add git
 sudo_if_nonroot apk add curl bash
-sudo_if_nonroot apk add ruby gcompat
+sudo_if_nonroot apk add zsh
