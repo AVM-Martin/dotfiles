@@ -16,6 +16,11 @@ if test -n "${DOTFILES_MINIMAL:-}"; then
   exit 0
 fi
 
+if (ldd --version 2>&1 || true) | grep -i "musl" > "/dev/null"; then
+  echo -e "musl detected instead of glibc, skipped"
+  exit 0
+fi
+
 . "${HOME}/.local/lib/posix-helper/sudo.sh"
 
 # invoke sudo command before run non-interactive installation
